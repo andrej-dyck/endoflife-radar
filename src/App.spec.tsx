@@ -19,3 +19,9 @@ test('renders app with heading', async () => {
 
   expect(h1).toHaveTextContent('End-of-life Radar')
 })
+
+test('renders call to action on empty dashboard', async () => {
+  render(<App />)
+
+  expect(await screen.findByText('Use the product search to fill the dashboard.')).toBeInTheDocument()
+})

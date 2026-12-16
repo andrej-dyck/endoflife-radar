@@ -1,6 +1,12 @@
 {
   "ui": {
     "title": "End-of-life Radar",
+    "dashboard": {
+      "empty": {
+        "title": "Your radar is empty",
+        "hint": "Use the product search to fill the dashboard."
+      }
+    },
     "product-search": {
       "label": "Products",
       "placeholder": "(ctrl+k) Find products; e.g., Alpine, React ..."
