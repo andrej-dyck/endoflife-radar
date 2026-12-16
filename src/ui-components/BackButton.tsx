@@ -6,6 +6,7 @@ export const BackButton = ({ className }: { className?: string }) => {
 
   const navigate = useNavigate()
   return <button
+    type="button"
     aria-label="Navigate back"
     onClick={() => history.length <= 2 ? void navigate('..', { relative: 'route' }) : history.back()}
     className={cns(className, 'flex items-center gap-1.5', 'cursor-pointer rounded-full px-3 py-1 transition-all hover:ring hover:ring-focus focus:ring focus:ring-focus')}

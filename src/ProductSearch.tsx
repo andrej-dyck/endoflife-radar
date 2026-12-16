@@ -91,7 +91,7 @@ const FocusableButton = ({ children, hasFocus, onClick, className }: {
     if (hasFocus) ref.current?.focus()
   }, [hasFocus])
 
-  return <button ref={ref} className={className} onClick={onClick}>{children}</button>
+  return <button type="button" ref={ref} className={className} onClick={onClick}>{children}</button>
 }
 
 const useFilteredProductList = (searchInput: string) => {

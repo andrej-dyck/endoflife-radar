@@ -5,7 +5,7 @@ import tsEslint from 'typescript-eslint'
 
 import globals from 'globals'
 
-import eslintReact from 'eslint-plugin-react'
+import eslintReact from '@eslint-react/eslint-plugin'
 import eslintReactHooks from 'eslint-plugin-react-hooks'
 import eslintBetterTailwindcss from 'eslint-plugin-better-tailwindcss'
 
@@ -62,32 +62,26 @@ export default tsEslint.config(
   },
   {
     files: ['src/**/*.tsx'],
+    ...eslintReact.configs['strict-typescript'],
+  },
+  {
+    files: ['src/**/*.tsx'],
     plugins: {
-      'react': eslintReact,
       'react-hooks': eslintReactHooks,
       'better-tailwindcss': eslintBetterTailwindcss,
     },
     languageOptions: {
-      parserOptions: {
-        ecmaFeatures: { jsx: true },
-      },
       globals: {
         ...globals.browser,
       },
     },
     rules: {
-      ...eslintReact.configs.recommended.rules,
       ...eslintReactHooks.configs['recommended-latest'].rules,
-      'react/react-in-jsx-scope': 0,
-      'react/jsx-uses-react': 0,
-      'react/display-name': 0,
+      ...eslintReact.configs['disable-conflict-eslint-plugin-react-hooks'].rules,
       ...eslintBetterTailwindcss.configs.recommended.rules,
       'better-tailwindcss/enforce-consistent-line-wrapping': 0,
     },
     settings: {
-      'react': {
-        version: '19.2', // instead of 'detect', cf. https://github.com/jsx-eslint/eslint-plugin-react/issues/3977#issuecomment-3945790562
-      },
       'better-tailwindcss': {
         'entryPoint': './src/index.css',
         'callees': ['cns'],
